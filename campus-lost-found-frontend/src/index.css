@@ -1,0 +1,99 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 213 54% 97%;
+    --foreground: 222 47% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+    --primary: 214 93% 44%;
+    --primary-foreground: 0 0% 100%;
+    --primary-navy: 212 92% 31%;
+    --primary-blue: 214 93% 44%;
+    --primary-blue-hover: 214 93% 38%;
+    --secondary: 212 35% 94%;
+    --secondary-foreground: 222 47% 11%;
+    --muted: 212 35% 94%;
+    --muted-foreground: 215 16% 46%;
+    --accent: 211 92% 94%;
+    --accent-foreground: 212 92% 31%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 212 38% 90%;
+    --input: 212 38% 90%;
+    --ring: 214 93% 44%;
+    --radius: 0.875rem;
+
+    --lost: 0 84% 60%;
+    --lost-soft: 0 86% 97%;
+    --lost-foreground: 0 72% 42%;
+    --found: 169 84% 37%;
+    --found-soft: 166 76% 96%;
+    --found-foreground: 170 84% 24%;
+    --success: 160 84% 39%;
+    --warning: 38 92% 50%;
+
+    --status-active: 166 76% 96%;
+    --status-active-foreground: 170 84% 24%;
+    --status-resolved: 211 92% 94%;
+    --status-resolved-foreground: 212 92% 31%;
+    --status-closed: 215 28% 92%;
+    --status-closed-foreground: 215 16% 34%;
+    --status-expired: 38 92% 90%;
+    --status-expired-foreground: 32 95% 27%;
+    --status-hidden: 0 86% 97%;
+    --status-hidden-foreground: 0 72% 42%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    @apply bg-background text-foreground;
+    scrollbar-gutter: stable;
+  }
+
+  body {
+    @apply m-0 min-h-screen overflow-x-hidden bg-background font-sans text-sm antialiased;
+    color-scheme: light;
+  }
+
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+  }
+
+  a {
+    @apply text-inherit no-underline;
+  }
+
+  select {
+    @apply border-input bg-card text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  img,
+  svg {
+    @apply shrink-0;
+  }
+
+  #root {
+    @apply min-h-screen;
+  }
+}
+
+@layer components {
+  .app-card {
+    @apply rounded-xl border bg-card text-card-foreground shadow-card;
+  }
+
+  .app-focus {
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background;
+  }
+}
